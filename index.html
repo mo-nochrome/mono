@@ -126,7 +126,7 @@
   }
   @media (max-width:420px){.frame{width:72px}}
   .frame .in{width:100%;height:100%;overflow:hidden;background:#fff;box-shadow:inset 1px 1px #8a5a6a}
-  .frame img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
+  .frame img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
   .noimg{
     width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     background:
@@ -181,6 +181,7 @@
     white-space:pre-wrap;word-break:break-word;font-family:var(--dot);font-size:12.5px;line-height:1.7;
     padding:8px 10px;max-height:220px;overflow-y:auto;user-select:text;
   }
+  .memo{margin-top:8px;font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-word;line-height:1.6}
   .fs-btns{display:flex;justify-content:flex-end;margin-top:8px}
   .m-foot{display:flex;justify-content:flex-end;padding:0 12px 12px}
 
@@ -211,40 +212,278 @@
      ♡ 캐릭터 추가하는 법 ♡
      아래 CHARACTERS 목록에 { ... } 한 덩어리를 복사해서 붙이고 내용만 바꾸면 돼요.
      - name   : 캐릭터 이름
-     - tag    : 짧은 한 줄 설명
+     - tag    : 짧은 한 줄 설명 (비워 두면 프롬프트 개수가 보여요)
      - color  : 사진이 없을 때 보일 칸 색 (#9db6e6 같은 색 코드)
      - image  : 사진 파일 경로. images 폴더에 bolt.png를 올렸다면 "images/bolt.png"
                 사진이 없으면 "" 로 비워 두세요.
      - prompts: 프롬프트 칸. 제목(title)과 내용(text)을 여러 개 넣을 수 있어요.
                 (예: 外見 / ペア: ○○ / アセット)
+                memo를 넣으면 프롬프트 아래 작은 글씨로 보여요.
      ====================================================== -->
 <script>
 const CHARACTERS = [
   {
-    name: "BOLT",
-    tag: "宇宙ネコのメカニック",
-    color: "#f0a8c4",
-    image: "",
-    prompts: [
-      { title: "外見", text: "solo, neon pink hair, black hair, two-tone hair, double bun, beaded braids, yellow eyes, slit pupils, goggles on head, headphones, whisker face paint, mechanic" }
+    "name": "오너캐モノ",
+    "tag": "",
+    "color": "#e7b3c8",
+    "image": "images/mono.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, slender, medium breasts, long hair, 2::gradient hair, dark blue hair fading to white::, 1.5::dark blue roots, white hair ends::, {soft wavy hair, layered hair}, half updo, 1.6::side-swept bangs::, loose strands framing face, 2::rose pink eyes::, {droopy eyes, long eyelashes}, gentle eyes, fair skin, light blush, beauty mark under eye, small pearl earrings, calm expression, soft closed-mouth smile, composed, mature atmosphere,"
+      }
     ]
   },
   {
-    name: "モルテ",
-    tag: "ミントツインテのゴシック",
-    color: "#a6dccf",
-    image: "",
-    prompts: [
-      { title: "外見", text: "solo, mint green hair, twintails, gothic fashion" }
+    "name": "오너캐モノ(남)",
+    "tag": "",
+    "color": "#a8a6cf",
+    "image": "images/mono-m.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult male, 2::gradient hair, dark blue hair fading to white::, medium-length hair, 1.5::dark blue roots, white hair ends::, {soft wavy hair, layered hair}, half updo, 1.6::side-swept bangs::, loose strands framing face, thin eyebrows, 2::rose pink eyes::, {droopy eyes, long eyelashes}, fair skin, beauty mark under eye, multiple ear piercings, muscular, broad shoulders"
+      }
     ]
   },
   {
-    name: "黒髪くん（仮）",
-    tag: "名前未定・傷あり",
-    color: "#a9b4e8",
-    image: "",
-    prompts: [
-      { title: "外見", text: "solo, black hair, side undercut, silver eyes, facial scar, tan skin" }
+    "name": "메리MERRY",
+    "tag": "",
+    "color": "#c9b8c9",
+    "image": "images/merry.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, petite, slender, {asymmetrical hair, uneven haircut}, 1.5::bob cut with one long side::, choppy hair ends, uneven bangs, {dusty lavender hair, ash purple hair}, 1.2::messy stray strands::, 1.5::small cracked porcelain hairpin, crooked ribbon::, 2::heterochromia::, 1.2::pale pink eye, grey eye::, {round eyes, glassy eyes, long eyelashes, thick lower eyelashes}, 1.2::empty stare, small pupils::, 2::porcelain skin, pale skin::, 1.5::stitches on cheek, stitched mouth corner::, 1.5::doll joints, ball-jointed doll joints on neck and fingers::, faint cracks on skin, rosy doll blush, small red lips, 1.2::head tilt::, sweet smile, unsettling smile,",
+        "memo": "[옷]\n{antique doll dress, victorian doll dress}, 1.5::faded lavender dress, dusty cream lace::, puffy short sleeves, high lace collar, 1.2::oversized crooked bow on chest::, frilled petticoat, 1.5::torn hem, frayed lace, loose threads::, 1.2::mismatched buttons, one missing button::, small sewn-on patches, faded rose pattern, 1.2::white tights with run::, {mary janes, scuffed shoes}, 1.2::one shoe untied::, dried flower corsage, 1.5::price tag hanging from wrist::, -1::modern clothes::,"
+      }
+    ]
+  },
+  {
+    "name": "토와永遠",
+    "tag": "",
+    "color": "#7fb5a8",
+    "image": "images/towa.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult, muscular, long hair, {deep teal hair, pale mint hair tips}, {wolf cut, high ponytail}, 1.2::layered hair, sharp hair ends::, crossed bangs, 2::gold kintsugi cracks on skin, gold lines across face and neck::, 2::amber eyes::, 1.2::slit pupils, glowing eyes::, {sharp eyes, narrow eyes, thin eyebrows}, dark skin, 1.2::industrial piercing, multiple ear piercings::, {long eyelashes}, silver lip ring, sharp jawline, masculine features, broad shoulders, collarbone, cold expression, faint smirk,"
+      }
+    ]
+  },
+  {
+    "name": "미니MINI",
+    "tag": "",
+    "color": "#f0b9a3",
+    "image": "images/mini.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, solo, adult, petite, short stature, medium hair, {fluffy hair, wavy hair}, {strawberry blonde hair, peach pink inner hair}, 1.5::low twintails, short twintails::, see-through bangs, ahoge, 1.2::ribbon hair ties, small star hairpins::, mint green eyes, 1.2::round eyes::, long eyelashes, pink blush, small nose, light freckles, fair skin, soft cheeks, small mouth, {pearl stud earrings, heart choker}, cheerful smile,"
+      }
+    ]
+  },
+  {
+    "name": "진迅",
+    "tag": "",
+    "color": "#c9c6c2",
+    "image": "images/jin.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult, mature male, long hair, {light grey hair}, side bangs, 1.2::loose strands framing face::, silky hair, 2::half-rim glasses::, 2::pale blue eyes::, narrowed eyes, long eyelashes, 1.2::sultry gaze::, fair skin,  thin lips, faint smirk, sharp jawline, elegant, languid, masculine features, -1::short hair, round glasses::,"
+      },
+      {
+        "title": "제인",
+        "text": "1woman, adult female, pretty, fair skin, 1.4::long straight light-brown hair, center middle part::, 1.5::completely side-swept bangs, many dark-green streaks::, dark-green eyes, 1.3::cat eyes, upturned eyes, narrow eyes, pink diamond pupils, double eyelids, long eyelashes::, thin eyelashes, rosy cheeks, 1.3::one small beauty mark under the right eye::, slender neck, glamorous, big breast",
+        "memo": "샤샤 캐릭터"
+      }
+    ]
+  },
+  {
+    "name": "모나MONA",
+    "tag": "",
+    "color": "#ecd3a8",
+    "image": "images/mona.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, solo, adult, very long hair, {wavy hair, voluminous hair}, {platinum blonde hair, rose gold gradient}, 1.5::gold hair chains, jeweled hairpins::, side swept bangs, hair over shoulder, 2::violet eyes::, 1.2::star-shaped pupils::, {almond eyes, long eyelashes, thick upper eyelashes}, glitter eyeshadow, red lips, beauty mark under eye, fair skin, glossy skin, {gold chandelier earrings, layered gold necklaces}, large breasts, curvy, elegant, confident smile, half-lidded gaze,"
+      }
+    ]
+  },
+  {
+    "name": "히라리ひらり",
+    "tag": "",
+    "color": "#f2a27c",
+    "image": "images/hirari.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, petite, medium hair, 2::calico hair, orange and white patched hair::, 1.5::red-orange hair with white patches::, {wavy hair, soft hair}, 1.5::two side buns with flowing ribbon-like strands::, blunt bangs, 1.5::translucent fin-like ribbons::, glass bead hair chains, 2::dark ink black eyes::, {round eyes, large eyes, long eyelashes}, 1.2::red eyeliner::, fair skin, rosy cheeks, small red lips, {water drop earrings, red string bracelet}, 1.2::sheer flowing sleeves like goldfish fins::, cheerful smile,"
+      }
+    ]
+  },
+  {
+    "name": "아모あも",
+    "tag": "",
+    "color": "#f3b3c9",
+    "image": "images/amo.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, petite, 2::side ponytail, all hair tied up into one side ponytail::, 1.8::hair pulled back, no loose hair on shoulders::, 1.5::long wavy ponytail, voluminous side ponytail hair::, ears visible, cherry pink hair, 1.8::periwinkle blue streaks, streaked hair::, 1.2::periwinkle blue strands in bangs::, side-swept bangs, short sidelocks, 1.5::star hairpins, heart hairpins, many hair clips::, 1.2::large ribbon on ponytail::, 2::gradient eyes, sky blue eyes fading to pink::, 1.5::star-shaped highlights in eyes, sparkling eyes::, {round eyes, long eyelashes, thick lower eyelashes}, fair skin, pink blush, glossy lips, {ribbon choker, star earrings}, bright smile, small breasts, -1::twintails::, -1::heterochromia::,"
+      }
+    ]
+  },
+  {
+    "name": "볼트BOLT",
+    "tag": "",
+    "color": "#e46fb4",
+    "image": "images/bolt.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, petite, 2::neon pink and black hair, streaked hair::, 2::double buns::, 1.5::braided strands with metal beads, cable-like braids::, choppy bangs, 1.5::headphones over buns, goggles on head::, small bolt hairpins, 2::yellow eyes::, 1.2::slit pupils, glowing eyes::, {sharp eyes, long eyelashes}, fair skin, 1.2::oil smudge on cheek::, 1.2::cat whisker face paint::, sticker on nose, {multiple ear piercings, chunky choker}, smug smile, cyberpunk,"
+      },
+      {
+        "title": "고양이 버전",
+        "text": "2::cat::, small black cat, 1.5::black fur with neon pink stripes, pink streaked fur::, fluffy fur, 2::glowing yellow eyes::, 1.2::slit pupils::, 1.5::tiny goggles on head::, 1.2::buckle collar with bolt charm::, small bandaid on nose, pink whisker marks, 1.2::metal beads::, smug expression, fang, sitting, no humans,"
+      }
+    ]
+  },
+  {
+    "name": "카제かぜ",
+    "tag": "",
+    "color": "#8f8f93",
+    "image": "images/kaze.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult, mature male, tall, muscular, broad shoulders, 1.5::black hair::, short hair, {messy hair, choppy hair}, 1.5::side undercut, one side shaved::, hair between eyes, 2::silver eyes::, 1.2::sharp eyes, narrow eyes, thick eyebrows::, 2::scar across face, scar across nose and cheek::, small scar on eyebrow, tan skin, stubble, sharp jawline, defined jaw, masculine features, single silver ear cuff, stoic expression, intimidating, -1::long hair::,"
+      }
+    ]
+  },
+  {
+    "name": "고요GOYO",
+    "tag": "",
+    "color": "#a9a1c6",
+    "image": "images/goyo.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult, handsome, 1.5::athletic build, broad shoulders::, toned body, short hair, 1.8::grey purple hair::, {messy hair, tousled hair}, short hair, undercut, 1.2::slightly long nape hair::, messy bangs, 1.8::green eyes::, {upturned eyes, sharp eyes}, fair skin, 1.2::ear piercings, silver hoop earring::, single lip piercing, 1.5::teasing grin, mischievous smile::, playful, cheeky,"
+      },
+      {
+        "title": "소란SORAN",
+        "text": "1boy, handsome young adult male, tall, lean muscular build, broad shoulders, pale skin, 1.5::ash olive brown hair, short tousled layered hair::, wispy uneven bangs, slightly longer nape, 1.5::muted honey gold eyes, droopy half-lidded eyes::, subtle dark circles, 1.7::thin silver oval glasses::, beauty mark under eye, defined jawline, closed mouth, 1.5::tired expression, deadpan expression, indifferent gaze::, slightly furrowed brows, aloof demeanor, quiet confidence",
+        "memo": "리비 캐릭터"
+      }
+    ]
+  },
+  {
+    "name": "칭",
+    "tag": "",
+    "color": "#8d7a66",
+    "image": "images/ching.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "male, adult, mature male, tall, 1.5::athletic build, broad shoulders::, short hair, 1.8::black hair with dark brown sheen::, 1.5::neat hair, slicked back sides, short undercut::, 2::doberman ears, pointed black dog ears, tan inner ears::, 1.8::tan markings above eyes, tan eyebrow spots::, 1.2::short docked tail::, 2::honey brown eyes::, {sharp eyes, narrow eyes, thick eyebrows}, fair skin, sharp jawline, masculine features, 1.5::spiked collar, black leather choker::, 1.2::black suit, white shirt, black gloves::, stoic expression, loyal, disciplined,"
+      },
+      {
+        "title": "시바(페어)",
+        "text": "adult male, light beige hair, black highlights, black hair streaks, 2::curly hair, fluffy curly hair::, 2::very short bangs::, 1.4::droopy eyes::, 2::^^-shaped eyes::, black eyes, 2::short eyebrows, rounded eyebrows, small rounded eyebrows, thick short eyebrows::, shiba inu ears, triangular shiba ears, upright dog ears, shiba inu tail, curled dog tail, fluffy curled tail, pale skin, blush, blue bandana, cloud print bandana, white cloud pattern, blue headscarf, bandana tied around head,",
+        "memo": "404 캐릭터"
+      }
+    ]
+  },
+  {
+    "name": "앙고라",
+    "tag": "",
+    "color": "#dcd7d2",
+    "image": "images/angora.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "adult female, woman, white hair, gray streak, single gray hair streak in bangs, very long hair, 1.5::fluffy wavy hair, voluminous wavy hair::, center part, almond eyes, 1.5::heterochromia, blue eye, gold eye::, 1.5::white eyelashes, long eyelashes::, beauty mark under lips, pale skin, turkish Angora ears, large pointed cat ears, ear tufts, turkish Angora tail, long fluffy plume tail, white fur, big breasts, human,"
+      },
+      {
+        "title": "허스키",
+        "text": "adult male, gray hair, white highlights, white hair streaks, very long hair, side-swept bangs, 1.5::white hair braided bangs::, upturned eyes, narrow eyes, clear blue eyes, 1.5::beauty mark under lips::, pale skin, v-taper, narrow waist, muscular, Siberian husky ears, fluffy husky ears, Siberian husky tail, fluffy husky tail, gray and white fur, human,",
+        "memo": "404 캐릭터"
+      }
+    ]
+  },
+  {
+    "name": "논NONE",
+    "tag": "",
+    "color": "#c9c08a",
+    "image": "images/none.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "adult, solo, 2::androgynous, gender-neutral, ambiguous gender::, 1.5::flat chest, slim build, androgynous body::, 2::wearing a full-head white rabbit mask, rabbit head mask covering entire face::, 1.5::mask ends at jaw, bare neck visible below mask::, 1.8::fluffy shaggy white fur, intricate furry texture, plush mascot head::, 2::lop ears, both rabbit ears drooping down, long floppy lop ears hanging past shoulders::, 2::mismatched sewn-on button eyes, different colored button eyes::, 1.8::one black button eye, one red button eye::, soft pink nose, stitched rabbit muzzle, very long hair, light beige hair, -2::lips, human mouth::, -1.5::turtleneck, scarf, cloth around neck, neck cover::, -1.5::breasts, cleavage, broad shoulders, muscular::, -1.5::upright rabbit ears, standing ears::,"
+      },
+      {
+        "title": "[옷] [服]",
+        "text": "white short-sleeved collared shirt, loose-fitting shirt, thin dark green ribbon tie, breast pocket, dark green school uniform trousers, long slacks, shirt tucked in, black belt,"
+      }
+    ]
+  },
+  {
+    "name": "카스미霞",
+    "tag": "",
+    "color": "#5d6175",
+    "image": "images/kasumi.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "girl, solo, adult woman, very long straight hair, {hime cut}, {full blunt bangs, blunt sidelocks}, glossy straight hair, 1.8::black hair, raven black hair::, 1.2::dark navy sheen on hair::, 2::white section in bangs, partially white bangs::, 1.5::black sidelocks::, 2.2::white inner hair::, sleek silky hair, hair strands falling straight down, {white eyes}, pale iris, red pupils, droopy eyes, long eyelashes, calm gaze, pale skin, quiet mood, languid atmosphere, cold beauty,"
+      },
+      {
+        "title": "세이가 (せいが)",
+        "text": "1man, adult, 1.2::muscular male::, white curly hair, short hair, 1.2::with bangs covered eyes::, 1.3::dark-purple pupils, light-pink eyes::, narrowed eyes, -1::tsurime::, thin calmed eyebrows, white eyelashes, 美青年",
+        "memo": "샤샤 캐릭터"
+      }
+    ]
+  },
+  {
+    "name": "모르테MORTE",
+    "tag": "",
+    "color": "#8fd6bf",
+    "image": "images/morte.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, long hair, 2::pastel mint green hair::, 2::twintails, low twintails::, 1.5::long straight twintails, sleek hair::, 1.2::blunt bangs::, 1.8::large black lace ribbons on twintails::, 1.5::black x hair ornament, x-shaped hairpins::, 2::deep wine red eyes::, 2::x-shaped pupils, white x pupils::, {droopy eyes, long eyelashes, thick lower eyelashes}, 1.2::dark red eyeliner, dark lipstick::, fair skin, one beauty mark under mouth, 1.5::black gothic lolita dress, black lace, frills::, 1.2::black lace choker with cross charm::, black lace gloves, 1.5::expressionless, cold stare::, melancholic, doll-like, gothic,"
+      }
+    ]
+  },
+  {
+    "name": "위스핀WISPIN",
+    "tag": "",
+    "color": "#b6dcb5",
+    "image": "images/wispin.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, medium breasts, 2::pastel mint green hair::, 1.8::loose low long twin braids, soft undone braids::, wispy bangs, flyaway strands, 1.5::white lace ribbons on braids::, 2::pale violet eyes::, 2::ring-shaped pupils, circle pupils::, {droopy eyes, long eyelashes, thick lower eyelashes}, pale skin, 1.2::beauty mark under left eye::, light blush, 1.5::white lolita dress, white lace, frills::, 1.2::white lace choker with small pearl::, white lace gloves, 1.5::gentle faint smile, dreamy gaze::, ethereal, angelic, -1.5::teal hair, aqua eyes, headset, necktie::,",
+        "memo": "모르테와 쌍둥이 구성. 모르테는 엑스자 동공, 위스핀은 동그라미 동공. 눈 밑 점은 서로 반대쪽."
+      }
+    ]
+  },
+  {
+    "name": "이오IO",
+    "tag": "",
+    "color": "#7fd0d8",
+    "image": "images/io.webp",
+    "prompts": [
+      {
+        "title": "外見",
+        "text": "female, adult, big breasts, very long hair, 2::silver hair, platinum grey hair::, 2::neon sky blue inner hair, colored inner hair::, 1.2::glowing blue underlayer visible through silver twintails::, 2::high twintails, twintails tied high on head::, 1.5::long straight twintails, sleek hair::, choppy bangs, 1.5::holographic hair ties, glowing translucent hair clips::, 2::acid green eyes, neon lime eyes::, 1.2::glowing eyes, digital pupils::, {narrow eyes, long eyelashes}, pale skin, 1.2::small barcode tattoo under eye::, 1.2::silver ear cuffs, thin chrome choker::, cyberpunk, futuristic, -1::low twintails::, -1::gradient hair::,",
+        "memo": "1.5::expressionless, cool indifferent::,"
+      }
     ]
   }
 ];
@@ -426,7 +665,7 @@ function render(){
     <button class="file" onclick="openModal(${i})">
       <div class="frame"><div class="in">${thumbHTML(c)}</div></div>
       <span class="nm">${String(i+1).padStart(2,'0')}. ${esc(c.name)}</span>
-      <span class="tg">${esc(c.tag)}</span>
+      <span class="tg">${esc(c.tag||`プロンプト ${(c.prompts||[]).length}件`)}</span>
       <span class="ex">${ext(c)}</span>
     </button>`).join('');
 }
@@ -438,6 +677,7 @@ function openModal(i){
     <fieldset>
       <legend>${esc(p.title||'プロンプト')}</legend>
       <pre class="sunk">${esc(p.text)}</pre>
+      ${p.memo?`<p class="memo">メモ：${esc(p.memo)}</p>`:''}
       <div class="fs-btns"><button class="btn copy" data-i="${i}" data-k="${k}">コピー</button></div>
     </fieldset>`).join('') || `<p class="empty">まだプロンプトがありません。</p>`;
   document.getElementById('m-body').innerHTML = `
@@ -446,7 +686,7 @@ function openModal(i){
       <dl class="props">
         <div class="nmbig">${esc(c.name)}</div>
         <div><dt>種類</dt><dd>キャラクター</dd></div>
-        <div><dt>タグ</dt><dd>${esc(c.tag)}</dd></div>
+        ${c.tag?`<div><dt>タグ</dt><dd>${esc(c.tag)}</dd></div>`:''}<div><dt>枚数</dt><dd>プロンプト ${(c.prompts||[]).length}件</dd></div>
         <div><dt>場所</dt><dd>C:\\MONO\\</dd></div>
       </dl>
     </div>${prompts}`;
