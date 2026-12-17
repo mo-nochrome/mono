@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONO OS ♡ キャラクターの引き出し</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#93b3df;
+    --face:#ece7de;
+    --navy1:#1d2f8c;
+    --navy2:#4061c2;
+    --pink1:#e48fab;
+    --pink2:#f4bccd;
+    --ink:#1e2233;
+    --muted:#6b6f80;
+    --hot:#e0507e;
+    --dot:"DotGothic16",monospace;
+    --pix:"Silkscreen","DotGothic16",monospace;
+    /* Win98 bevels */
+    --raised: inset -1px -1px #3b3b3b, inset 1px 1px #ffffff, inset -2px -2px #9a968e, inset 2px 2px #f7f4ee;
+    --sunken: inset 1px 1px #9a968e, inset -1px -1px #ffffff, inset 2px 2px #3b3b3b, inset -2px -2px #f1ede6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--dot);color:var(--ink);font-size:13px;
+    background:
+      radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px) 0 0/3px 3px,
+      radial-gradient(rgba(20,40,90,.07) 1px,transparent 1.2px) 1px 1px/4px 4px,
+      var(--desk);
+    min-height:100vh;padding-bottom:84px;overflow-x:hidden;
+    -webkit-font-smoothing:none;
+  }
+  button{font-family:inherit;color:inherit}
+  svg.px{shape-rendering:crispEdges;display:block}
+
+  /* ---------- top menubar ---------- */
+  .menubar{position:sticky;top:0;z-index:20;background:var(--face);box-shadow:var(--raised)}
+  .menubar .row1{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 4px;font-size:14px;letter-spacing:.05em}
+  .menubar .row1 b{display:flex;align-items:center;gap:7px;font-family:var(--pix);font-weight:400}
+  .menubar .row2{display:flex;gap:16px;padding:3px 12px 6px;border-top:1px solid #c9c4ba;font-size:13px;overflow-x:auto;white-space:nowrap}
+  .menubar .row2 span::first-letter{text-decoration:underline}
+
+  /* ---------- layout ---------- */
+  .screen{max-width:1040px;margin:0 auto;padding:18px 14px;display:flex;gap:18px}
+  .icons{display:flex;flex-direction:column;gap:18px;width:84px;flex:none;padding-top:4px}
+  .icon{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#fff;text-shadow:1px 1px 0 #2a3f70}
+  .icon svg{width:40px;height:40px}
+  .icon:focus span,.icon:hover span{background:var(--navy1);outline:1px dotted #fff}
+  .desk{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .span2{grid-column:1/-1}
+
+  @media (max-width:720px){
+    .screen{flex-direction:column;padding:14px 10px}
+    .icons{flex-direction:row;width:auto;justify-content:space-around;gap:6px}
+    .desk{grid-template-columns:minmax(0,1fr)}
+  }
+
+  /* ---------- window ---------- */
+  .win{background:var(--face);box-shadow:var(--raised),3px 4px 0 rgba(30,50,100,.22);padding:3px}
+  .title{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:linear-gradient(90deg,var(--navy1),var(--navy2));color:#fff;
+    padding:3px 3px 3px 7px;font-size:13px;letter-spacing:.03em;
+  }
+  .title.pink{background:linear-gradient(90deg,var(--pink1),var(--pink2))}
+  .title .t{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbtns{display:flex;gap:2px;flex:none}
+  .tbtns span,.tbtns button{
+    width:18px;height:16px;background:var(--face);box-shadow:var(--raised);border:none;
+    display:grid;place-items:center;font-size:10px;color:#000;font-family:var(--pix);line-height:1;cursor:default;
+  }
+  .tbtns button{cursor:pointer}
+  .tbtns button:active{box-shadow:var(--sunken)}
+  .menu{display:flex;gap:14px;padding:4px 6px;font-size:12.5px;border-bottom:1px solid #c9c4ba}
+  .menu span::first-letter{text-decoration:underline}
+  .pad{padding:12px}
+  .sunk{background:#fff;box-shadow:var(--sunken)}
+  .btn{
+    background:var(--face);box-shadow:var(--raised);border:none;padding:5px 18px;font-size:13px;cursor:pointer;min-width:74px;
+  }
+  .btn:active{box-shadow:var(--sunken);padding:6px 17px 4px 19px}
+  .btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+
+  /* ---------- welcome ---------- */
+  .welcome .pad{text-align:center;padding:18px 12px 16px;background:#fbf8f3;margin:3px;box-shadow:var(--sunken)}
+  .welcome svg{width:30px;height:27px;margin:0 auto 10px}
+  .logo{font-family:var(--pix);font-weight:700;font-size:clamp(46px,9vw,64px);letter-spacing:.14em;line-height:1;margin-left:.14em}
+  .welcome .sub1{font-family:var(--pix);font-size:15px;margin-top:10px;letter-spacing:.08em}
+  .welcome .sub2{margin-top:8px;font-size:12px}
+  .welcome .sub2 i{color:var(--pink1);font-style:normal;letter-spacing:.2em}
+
+  /* ---------- status ---------- */
+  .status .pad{display:flex;gap:14px;align-items:center}
+  .status svg{width:52px;height:48px;flex:none}
+  .status ul{list-style:none;font-family:var(--pix);font-size:12.5px;line-height:1.85;letter-spacing:.04em}
+  .status li::before{content:"> "}
+  .bar{display:flex;align-items:center;gap:8px;padding:0 12px 12px}
+  .bar .track{flex:1;height:18px;padding:3px;display:flex;gap:2px}
+  .bar .track i{flex:1;background:var(--pink1);opacity:0;animation:fill .05s forwards}
+  @keyframes fill{to{opacity:1}}
+  .bar b{font-family:var(--pix);font-weight:400;font-size:12px;width:34px;text-align:right}
+
+  /* ---------- explorer ---------- */
+  .tools{display:flex;align-items:center;gap:4px;padding:5px 6px;border-bottom:1px solid #c9c4ba;font-size:12px;overflow-x:auto}
+  .tools .tb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 8px;color:var(--ink);min-width:44px}
+  .tools .tb.off{color:#a29e96}
+  .tools .tb em{font-style:normal;font-size:15px;line-height:1}
+  .tools .sep{width:2px;align-self:stretch;margin:2px 4px;box-shadow:inset 1px 0 #9a968e,inset -1px 0 #fff}
+  .addr{display:flex;align-items:center;gap:8px;padding:6px;border-bottom:1px solid #c9c4ba;font-size:12.5px}
+  .addr label{flex:1;display:flex;align-items:center;gap:6px;padding:4px 6px;min-width:0}
+  .addr input{flex:1;min-width:0;border:none;outline:none;font-family:var(--dot);font-size:13px;background:transparent;color:var(--ink)}
+  .addr input::placeholder{color:#8a8a8a}
+  .files{
+    margin:6px;padding:16px 10px;min-height:260px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(112px,100%),1fr));gap:20px 10px;
+  }
+  @media (max-width:420px){.files{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;padding:14px 6px}}
+  .file{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:4px 2px;outline:none}
+  .frame{
+    width:84px;aspect-ratio:1/1;padding:4px;background:#f2b8c9;
+    box-shadow:inset -1px -1px #b06a83,inset 1px 1px #fde3ea,1px 1px 0 #3b3b3b,2px 2px 0 rgba(0,0,0,.12);
+    margin-bottom:6px;
+  }
+  @media (max-width:420px){.frame{width:72px}}
+  .frame .in{width:100%;height:100%;overflow:hidden;background:#fff;box-shadow:inset 1px 1px #8a5a6a}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
+  .noimg{
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    background:
+      radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px) 0 0/6px 6px,
+      var(--c,#9db6e6);
+  }
+  .noimg b{font-family:var(--dot);font-size:26px;color:#fff;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+  .noimg small{font-family:var(--pix);font-size:8px;color:var(--ink);background:#fff;padding:0 4px}
+  .file .nm{font-size:12.5px;padding:1px 4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file .tg{font-size:11px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file .ex{font-family:var(--pix);font-size:10.5px;color:var(--muted)}
+  .file:hover .nm,.file:focus .nm{background:var(--navy1);color:#fff;outline:1px dotted #fff}
+  .file:hover .frame,.file:focus .frame{filter:brightness(.92) saturate(1.1)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+  .statusbar{display:flex;gap:3px;padding:0 3px 2px;font-size:12px}
+  .statusbar div{padding:3px 8px;box-shadow:inset 1px 1px #9a968e,inset -1px -1px #fff}
+  .statusbar div:first-child{flex:1}
+  .statusbar div:last-child{width:42%}
+
+  /* ---------- note ---------- */
+  .note .sunk{margin:3px;padding:12px 14px;min-height:128px;font-size:13px;line-height:1.9;
+    background:repeating-linear-gradient(0deg,#fff 0 24px,#f3eff8 24px 25px)}
+  .note svg{width:22px;height:20px;margin-top:8px}
+
+  /* ---------- lcd ---------- */
+  .lcd{
+    background:#a9bfdf;padding:10px 14px 12px;border-radius:6px;
+    box-shadow:inset 0 0 0 2px #5a6f97,inset 3px 3px 0 #c8d6ec,3px 4px 0 rgba(30,50,100,.22);
+    color:#1e2a46;
+  }
+  .lcd small{font-family:var(--pix);font-size:10px;letter-spacing:.08em}
+  .lcd .big{display:flex;align-items:flex-end;gap:8px;margin-top:4px}
+  .lcd .big b{font-family:var(--pix);font-weight:400;font-size:clamp(30px,7vw,40px);letter-spacing:.04em;line-height:1}
+  .lcd .big span{font-family:var(--pix);font-size:12px;padding-bottom:4px}
+  .lcd .line{border-top:2px solid #5a6f97;margin-top:8px;padding-top:6px;font-family:var(--pix);font-size:15px;letter-spacing:.12em;text-align:center}
+
+  /* ---------- modal ---------- */
+  .overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(40,60,110,.25)}
+  .overlay.open{display:flex}
+  .modal{width:100%;max-width:520px;max-height:84vh;display:flex;flex-direction:column}
+  .modal .scroll{overflow-y:auto;padding:12px}
+  .m-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .m-head .frame{margin:0;flex:none;width:96px}
+  .props{font-size:12.5px;line-height:1.9;min-width:0}
+  .props div{display:flex;gap:8px}
+  .props dt{color:var(--muted);width:46px;flex:none}
+  .props dd{overflow:hidden;text-overflow:ellipsis;word-break:break-all}
+  .props .nmbig{font-size:18px;margin-bottom:2px}
+  fieldset{border:none;box-shadow:inset 1px 1px #9a968e,inset -1px -1px #fff,inset 2px 2px #fff,inset -2px -2px #9a968e;padding:14px 10px 10px;margin:10px 0 14px;position:relative}
+  legend{position:absolute;top:-8px;left:10px;background:var(--face);padding:0 5px;font-size:12.5px}
+  fieldset pre{
+    white-space:pre-wrap;word-break:break-word;font-family:var(--dot);font-size:12.5px;line-height:1.7;
+    padding:8px 10px;max-height:220px;overflow-y:auto;user-select:text;
+  }
+  .fs-btns{display:flex;justify-content:flex-end;margin-top:8px}
+  .m-foot{display:flex;justify-content:flex-end;padding:0 12px 12px}
+
+  /* ---------- dialog toast ---------- */
+  .toast{position:fixed;left:50%;bottom:92px;z-index:80;width:min(290px,88vw);transform:translateX(-50%);display:none}
+  .toast.show{display:block}
+  .toast .body{display:flex;gap:12px;align-items:flex-start;padding:14px 14px 6px;font-size:13px;line-height:1.6}
+  .toast svg{width:30px;height:27px;flex:none}
+  .toast .ok{display:flex;justify-content:center;padding:6px 0 12px}
+
+  /* ---------- taskbar ---------- */
+  .taskbar{position:fixed;left:0;right:0;bottom:22px;z-index:40;height:36px;background:var(--face);box-shadow:inset 0 1px #fff,inset 0 2px #f7f4ee,0 -1px #9a968e;display:flex;align-items:center;gap:6px;padding:0 4px}
+  .start{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;font-family:var(--pix);font-weight:700;font-size:13px;border:none;background:var(--face);box-shadow:var(--raised);cursor:pointer}
+  .start svg{width:16px;height:14px}
+  .start:active{box-shadow:var(--sunken)}
+  .quick{display:flex;gap:2px;padding-left:6px;margin-left:2px;box-shadow:inset 1px 0 #9a968e,inset 2px 0 #fff}
+  .quick span{width:26px;height:26px;display:grid;place-items:center}
+  .quick svg{width:18px;height:18px}
+  .task{flex:1;min-width:0;height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;box-shadow:var(--sunken);background:#f4f1eb;font-size:12px;white-space:nowrap;overflow:hidden}
+  .tray{height:28px;display:flex;align-items:center;gap:10px;padding:0 10px;box-shadow:inset 1px 1px #9a968e,inset -1px -1px #fff;font-family:var(--pix);font-size:12px;flex:none}
+  .strip{position:fixed;left:0;right:0;bottom:0;z-index:40;height:22px;background:linear-gradient(90deg,var(--pink1),var(--pink2),var(--pink1));color:#fff;font-family:var(--pix);font-size:11px;letter-spacing:.16em;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;overflow:hidden}
+  @media (max-width:420px){.quick{display:none}.strip{font-size:9.5px;letter-spacing:.1em;gap:8px}}
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     ♡ 캐릭터 추가하는 법 ♡
+     아래 CHARACTERS 목록에 { ... } 한 덩어리를 복사해서 붙이고 내용만 바꾸면 돼요.
+     - name   : 캐릭터 이름
+     - tag    : 짧은 한 줄 설명
+     - color  : 사진이 없을 때 보일 칸 색 (#9db6e6 같은 색 코드)
+     - image  : 사진 파일 경로. images 폴더에 bolt.png를 올렸다면 "images/bolt.png"
+                사진이 없으면 "" 로 비워 두세요.
+     - prompts: 프롬프트 칸. 제목(title)과 내용(text)을 여러 개 넣을 수 있어요.
+                (예: 外見 / ペア: ○○ / アセット)
+     ====================================================== -->
+<script>
+const CHARACTERS = [
+  {
+    name: "BOLT",
+    tag: "宇宙ネコのメカニック",
+    color: "#f0a8c4",
+    image: "",
+    prompts: [
+      { title: "外見", text: "solo, neon pink hair, black hair, two-tone hair, double bun, beaded braids, yellow eyes, slit pupils, goggles on head, headphones, whisker face paint, mechanic" }
+    ]
+  },
+  {
+    name: "モルテ",
+    tag: "ミントツインテのゴシック",
+    color: "#a6dccf",
+    image: "",
+    prompts: [
+      { title: "外見", text: "solo, mint green hair, twintails, gothic fashion" }
+    ]
+  },
+  {
+    name: "黒髪くん（仮）",
+    tag: "名前未定・傷あり",
+    color: "#a9b4e8",
+    image: "",
+    prompts: [
+      { title: "外見", text: "solo, black hair, side undercut, silver eyes, facial scar, tan skin" }
+    ]
+  }
+];
+</script>
+
+<header class="menubar">
+  <div class="row1">
+    <b><span id="i-heart-s"></span>MONO OS</b>
+    <span><span style="font-family:var(--dot)">♪</span>&nbsp; <span id="clock1" style="font-family:var(--pix)">--:--</span></span>
+  </div>
+  <div class="row2"><span>ファイル</span><span>編集</span><span>表示</span><span>お気に入り</span><span>ツール</span><span>ヘルプ</span></div>
+</header>
+
+<div class="screen">
+  <nav class="icons">
+    <button class="icon" onclick="openAbout()"><span data-px="pc"></span><span>マイコンピュータ</span></button>
+    <button class="icon" onclick="goFiles()"><span data-px="folder"></span><span>MONO</span></button>
+    <button class="icon" onclick="randomPick()"><span data-px="heart"></span><span>おまかせ</span></button>
+    <button class="icon" onclick="openTrash()"><span data-px="trash"></span><span>ごみ箱</span></button>
+  </nav>
+
+  <main class="desk">
+    <section class="win status">
+      <div class="title"><span class="t">System Status</span><div class="tbtns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="pad">
+        <span data-px="pcface"></span>
+        <ul>
+          <li>MONO : ARCHIVE</li>
+          <li>CHARACTERS : <span id="count">0</span></li>
+          <li>COPY PROTOCOL : ON</li>
+        </ul>
+      </div>
+      <div class="bar"><div class="track sunk" id="track"></div><b>100%</b></div>
+    </section>
+
+    <section class="win welcome">
+      <div class="title pink"><span class="t">Welcome</span><div class="tbtns"><span>×</span></div></div>
+      <div class="pad">
+        <span data-px="heartline"></span>
+        <div class="logo">MONO</div>
+        <div class="sub1">[ CHARACTER : PROMPT ]</div>
+        <div class="sub2"><i>• • •</i> 外見プロンプトの引き出し <i>• • •</i></div>
+      </div>
+    </section>
+
+    <section class="win span2" id="explorer">
+      <div class="title"><span class="t"><span data-px="folder" data-size="16"></span>MONO : [CHARACTERS]</span><div class="tbtns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="menu"><span>ファイル</span><span>編集</span><span>表示</span><span>お気に入り</span><span>ツール</span><span>ヘルプ</span></div>
+      <div class="tools">
+        <span class="tb"><em>◀</em>戻る</span>
+        <span class="tb off"><em>▶</em>進む</span>
+        <span class="tb"><em>▲</em>上へ</span>
+        <span class="sep"></span>
+        <span class="tb"><em>✂</em>切り取り</span>
+        <span class="tb"><em>❐</em>コピー</span>
+        <span class="tb off"><em>▤</em>貼り付け</span>
+      </div>
+      <div class="addr">
+        <span>アドレス</span>
+        <label class="sunk"><span data-px="folder" data-size="14"></span><input id="q" type="text" placeholder="C:\MONO\CHARACTERS\  （名前やタグで検索）" autocomplete="off"></label>
+      </div>
+      <div class="files sunk" id="files"></div>
+      <div class="statusbar"><div id="objcount">0 個のオブジェクト</div><div>MONO OS</div></div>
+    </section>
+
+    <section class="win note">
+      <div class="title"><span class="t">Note.txt</span><div class="tbtns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="sunk">
+        カードをタップすると<br>外見プロンプトを<br>コピーできます ♡
+        <span data-px="heart"></span>
+      </div>
+    </section>
+
+    <section class="lcd">
+      <small>DATE / TIME</small>
+      <div class="big"><b id="lcd-date">----.--.--</b><span id="lcd-day">---</span></div>
+      <div class="line" id="lcd-time">--:--</div>
+    </section>
+  </main>
+</div>
+
+<!-- property window -->
+<div class="overlay" id="overlay">
+  <div class="win modal" role="dialog" aria-modal="true">
+    <div class="title"><span class="t" id="m-title">profile.txt</span><div class="tbtns"><span>?</span><button onclick="closeModal()" aria-label="閉じる">×</button></div></div>
+    <div class="menu"><span>ファイル</span><span>編集</span><span>表示</span><span>ヘルプ</span></div>
+    <div class="scroll" id="m-body"></div>
+    <div class="m-foot"><button class="btn" onclick="closeModal()">閉じる</button></div>
+  </div>
+</div>
+
+<!-- dialog -->
+<div class="toast win" id="toast" role="alertdialog">
+  <div class="title pink"><span class="t" id="d-title">Reminder</span><div class="tbtns"><button onclick="hideToast()">×</button></div></div>
+  <div class="body"><span data-px="heart"></span><div id="d-text"></div></div>
+  <div class="ok"><button class="btn" onclick="hideToast()">OK</button></div>
+</div>
+
+<!-- taskbar -->
+<div class="taskbar">
+  <button class="start" onclick="goFiles()"><span data-px="heart" data-size="16"></span>Start</button>
+  <div class="quick"><span data-px="globe"></span><span data-px="folder"></span><span data-px="mail"></span></div>
+  <div class="task"><span data-px="folder" data-size="14"></span>MONO : [CHARACTERS]</div>
+  <div class="tray"><span style="font-family:var(--dot)">♪</span><span id="clock2">--:--</span></div>
+</div>
+<div class="strip"><span>MONO</span><span>•</span><span>CHARACTER ARCHIVE</span><span>•</span><span>PLAYER : モノ</span><span>♡</span></div>
+
+<script>
+/* ---------- pixel icons ---------- */
+const PX = {
+  heart:{rows:[".KKK.KKK.","KPPPKPPPK","KPWPPPPPK","KPPPPPPPK",".KPPPPPK.","..KPPPK..","...KPK...","....K...."],
+         col:{K:"#a8405f",P:"#ef8fb0",W:"#ffffff"}},
+  heartline:{rows:[".KK...KK.","K..K.K..K","K...K...K","K.......K",".K.....K.","..K...K..","...K.K...","....K...."],
+         col:{K:"#e07a9c"}},
+  pc:{rows:["KKKKKKKKKKKK","KWWWWWWWWWWK","KWBBBBBBBBWK","KWBLBBBBBBWK","KWBBBBBBBBWK","KWBBBBBBBBWK","KWBBBBBBBBWK","KWWWWWWWWWWK","KKKKKKKKKKKK","....KGGK....","..KKKKKKKK..","..KGGGGGGK..","..KKKKKKKK.."],
+      col:{K:"#2a2d3a",W:"#d9d5cd",B:"#3f66c9",L:"#9fc0ff",G:"#a9a59c"}},
+  pcface:{rows:["KKKKKKKKKKKK","KWWWWWWWWWWK","KWCCCCCCCCWK","KWCKCCCCKCWK","KWCCCCCCCCWK","KWCCKCCKCCWK","KWCCCKKCCCWK","KWWWWWWWWWWK","KKKKKKKKKKKK","....KGGK....","..KKKKKKKK..","..KGGGGGGK..","..KKKKKKKK.."],
+      col:{K:"#2a2d3a",W:"#d9d5cd",C:"#8ee6e0",G:"#a9a59c"}},
+  folder:{rows:[".KKKK.......","KDDDDK......","KKKKKKKKKKKK","KPPPPPPPPPPK","KPPPPPPPPPPK","KPPPPPPRRPPK","KPPPPPPRRPPK","KPPPPPPPPPPK","KPPPPPPPPPPK","KKKKKKKKKKKK"],
+      col:{K:"#9b6a78",D:"#e9a8bc",P:"#f8cfdb",R:"#e47599"}},
+  trash:{rows:["...KKKKKK...","KKKKKKKKKKKK","KGGGGGGGGGGK",".KGWGGWGGWK.",".KGWGGWGGWK.",".KGWGGWGGWK.",".KGWGGWGGWK.",".KGWGGWGGWK.",".KGGGGGGGGK.","..KKKKKKKK.."],
+      col:{K:"#3a4a44",G:"#9fbcab",W:"#e6f1ea"}},
+  globe:{rows:["...KKKK...","..KBBGGK..",".KBGGGBBK.","KBBGGBBBBK","KBBBGGBBBK","KBBBBGGGBK","KGBBBBGGBK",".KGBBBBBK.","..KBBBBK..","...KKKK..."],
+      col:{K:"#1f3a7a",B:"#4f8fe0",G:"#4fb36a"}},
+  mail:{rows:["KKKKKKKKKKKK","KWKWWWWWWKWK","KWWKWWWWKWWK","KWWWKWWKWWWK","KWWWWKKWWWWK","KWWWWWWWWWWK","KKKKKKKKKKKK"],
+      col:{K:"#555a66",W:"#f4f1ea"}}
+};
+function pxSVG(name,size){
+  const d = PX[name]; if(!d) return "";
+  const h = d.rows.length, w = Math.max(...d.rows.map(r=>r.length));
+  let rects = "";
+  d.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{ if(d.col[ch]) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${d.col[ch]}"/>`; }));
+  const st = size ? `style="width:${size}px;height:${Math.round(size*h/w)}px"` : "";
+  return `<svg class="px" viewBox="0 0 ${w} ${h}" ${st} xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+}
+document.querySelectorAll('[data-px]').forEach(el => el.innerHTML = pxSVG(el.dataset.px, el.dataset.size && +el.dataset.size));
+document.getElementById('i-heart-s').innerHTML = pxSVG('heart',16);
+
+/* ---------- progress bar ---------- */
+const track = document.getElementById('track');
+track.innerHTML = Array.from({length:16},(_,i)=>`<i style="animation-delay:${i*0.09}s"></i>`).join('');
+
+/* ---------- clock ---------- */
+function tick(){
+  const n = new Date();
+  let h = n.getHours(), m = String(n.getMinutes()).padStart(2,'0');
+  const ap = h>=12 ? 'PM' : 'AM'; h = h%12 || 12;
+  const t = `${h}:${m} ${ap}`;
+  document.getElementById('clock1').textContent = t;
+  document.getElementById('clock2').textContent = t;
+  document.getElementById('lcd-date').textContent = `${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`;
+  document.getElementById('lcd-day').textContent = ['SUN','MON','TUE','WED','THU','FRI','SAT'][n.getDay()];
+  document.getElementById('lcd-time').textContent = n.toLocaleString('en-US',{month:'long'}).toUpperCase() + ' ' + n.getFullYear();
+}
+tick(); setInterval(tick, 10000);
+
+/* ---------- files ---------- */
+const files = document.getElementById('files');
+const q = document.getElementById('q');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function thumbHTML(c){
+  const ph = `<div class="noimg" style="--c:${esc(c.color||'#9db6e6')}"><b>${esc([...(c.name||'?').trim()][0]||'?')}</b><small>NO IMAGE</small></div>`;
+  if(!c.image) return ph;
+  return `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" onerror="this.outerHTML=this.dataset.ph" data-ph='${ph.replace(/'/g,"&#39;")}'>`;
+}
+function ext(c){ if(!c.image) return '.TXT'; const m = c.image.match(/\.(\w+)$/); return m ? '.'+m[1].toUpperCase() : '.IMG'; }
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const list = CHARACTERS.map((c,i)=>({c,i})).filter(({c}) => {
+    if(!term) return true;
+    return [c.name, c.tag, ...(c.prompts||[]).map(p=>p.title+' '+p.text)].join(' ').toLowerCase().includes(term);
+  });
+  document.getElementById('count').textContent = CHARACTERS.length;
+  document.getElementById('objcount').textContent = `${list.length} 個のオブジェクト`;
+  if(!list.length){ files.innerHTML = `<div class="empty">ファイルが見つかりません。</div>`; return; }
+  files.innerHTML = list.map(({c,i}) => `
+    <button class="file" onclick="openModal(${i})">
+      <div class="frame"><div class="in">${thumbHTML(c)}</div></div>
+      <span class="nm">${String(i+1).padStart(2,'0')}. ${esc(c.name)}</span>
+      <span class="tg">${esc(c.tag)}</span>
+      <span class="ex">${ext(c)}</span>
+    </button>`).join('');
+}
+
+function openModal(i){
+  const c = CHARACTERS[i];
+  document.getElementById('m-title').textContent = `${String(i+1).padStart(2,'0')}. ${c.name} — プロパティ`;
+  const prompts = (c.prompts||[]).map((p,k)=>`
+    <fieldset>
+      <legend>${esc(p.title||'プロンプト')}</legend>
+      <pre class="sunk">${esc(p.text)}</pre>
+      <div class="fs-btns"><button class="btn copy" data-i="${i}" data-k="${k}">コピー</button></div>
+    </fieldset>`).join('') || `<p class="empty">まだプロンプトがありません。</p>`;
+  document.getElementById('m-body').innerHTML = `
+    <div class="m-head">
+      <div class="frame"><div class="in">${thumbHTML(c)}</div></div>
+      <dl class="props">
+        <div class="nmbig">${esc(c.name)}</div>
+        <div><dt>種類</dt><dd>キャラクター</dd></div>
+        <div><dt>タグ</dt><dd>${esc(c.tag)}</dd></div>
+        <div><dt>場所</dt><dd>C:\\MONO\\</dd></div>
+      </dl>
+    </div>${prompts}`;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('overlay').addEventListener('click', e => { if(e.target.id==='overlay') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ hideToast(); closeModal(); } });
+
+function showToast(title, html){
+  document.getElementById('d-title').textContent = title;
+  document.getElementById('d-text').innerHTML = html;
+  const t = document.getElementById('toast');
+  t.classList.add('show'); clearTimeout(t._t);
+  t._t = setTimeout(hideToast, 2200);
+}
+function hideToast(){ document.getElementById('toast').classList.remove('show'); }
+
+document.getElementById('m-body').addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if(!b) return;
+  const text = CHARACTERS[b.dataset.i].prompts[b.dataset.k].text;
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }catch(err){
+    const t = document.createElement('textarea'); t.value = text; t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select(); try{ ok = document.execCommand('copy'); }catch(_){} t.remove();
+  }
+  if(ok) showToast('コピー完了', 'クリップボードに<br>コピーしました。');
+  else showToast('エラー', 'コピーできませんでした。<br>長押しで選択してください。');
+});
+
+function goFiles(){ document.getElementById('explorer').scrollIntoView({behavior:'smooth',block:'start'}); }
+function randomPick(){ if(CHARACTERS.length) openModal(Math.floor(Math.random()*CHARACTERS.length)); }
+function openAbout(){ showToast('マイコンピュータ', `MONO OS ver.1.0<br>キャラクター：${CHARACTERS.length}`); }
+function openTrash(){ showToast('ごみ箱', 'ごみ箱は空です。'); }
+
+q.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
