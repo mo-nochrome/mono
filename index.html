@@ -168,8 +168,23 @@
   .overlay.open{display:flex}
   .modal{width:100%;max-width:520px;max-height:84vh;display:flex;flex-direction:column}
   .modal .scroll{overflow-y:auto;padding:12px}
-  .m-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-  .m-head .frame{margin:0;flex:none;width:96px}
+  .m-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .m-head .frame.big{margin:0;flex:none;width:min(240px,48%);aspect-ratio:auto;cursor:zoom-in}
+  .m-head .frame.big .in{height:auto}
+  .m-head .frame.big img{height:auto;object-fit:contain}
+  .m-head .frame.big .noimg{aspect-ratio:3/4;height:auto}
+  .zoomhint{display:block;margin-top:6px;font-size:11px;color:var(--muted);text-align:center}
+  @media (max-width:460px){
+    .m-head{flex-direction:column;align-items:center}
+    .m-head .frame.big{width:min(300px,86%)}
+    .props{align-self:stretch}
+  }
+  /* full-size viewer */
+  .viewer{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,28,60,.72)}
+  .viewer.open{display:flex}
+  .viewer .win{max-width:min(560px,100%);max-height:94vh;display:flex;flex-direction:column}
+  .viewer .imgbox{margin:3px;overflow:auto;background:#fff;box-shadow:var(--sunken);padding:3px}
+  .viewer img{display:block;max-width:100%;max-height:calc(94vh - 60px);margin:0 auto}
   .props{font-size:12.5px;line-height:1.9;min-width:0}
   .props div{display:flex;gap:8px}
   .props dt{color:var(--muted);width:46px;flex:none}
@@ -554,6 +569,14 @@ const CHARACTERS = [
   <div class="ok"><button class="btn" onclick="hideToast()">OK</button></div>
 </div>
 
+<!-- image viewer -->
+<div class="viewer" id="viewer">
+  <div class="win">
+    <div class="title"><span class="t" id="v-title">image.webp</span><div class="tbtns"><button onclick="closeViewer()" aria-label="閉じる">×</button></div></div>
+    <div class="imgbox"><img id="v-img" alt=""></div>
+  </div>
+</div>
+
 <!-- taskbar -->
 <div class="taskbar">
   <button class="start" onclick="goFiles()"><span data-px="heart" data-size="16"></span>Start</button>
@@ -654,7 +677,7 @@ function openModal(i){
     </fieldset>`).join('') || `<p class="empty">まだプロンプトがありません。</p>`;
   document.getElementById('m-body').innerHTML = `
     <div class="m-head">
-      <div class="frame"><div class="in">${thumbHTML(c)}</div></div>
+      <div class="frame big" ${c.image?`onclick="openViewer(${i})" title="クリックで拡大"`:''}><div class="in">${thumbHTML(c)}</div>${c.image?'':''}</div>
       <dl class="props">
         <div class="nmbig">${esc(c.name)}</div>
         <div><dt>種類</dt><dd>キャラクター</dd></div>
@@ -670,7 +693,7 @@ function closeModal(){
   document.body.style.overflow = '';
 }
 document.getElementById('overlay').addEventListener('click', e => { if(e.target.id==='overlay') closeModal(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape'){ hideToast(); closeModal(); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ hideToast(); if(document.getElementById('viewer').classList.contains('open')) closeViewer(); else closeModal(); } });
 
 function showToast(title, html){
   document.getElementById('d-title').textContent = title;
@@ -692,6 +715,15 @@ document.getElementById('m-body').addEventListener('click', async e => {
   if(ok) showToast('コピー完了', 'クリップボードに<br>コピーしました。');
   else showToast('エラー', 'コピーできませんでした。<br>長押しで選択してください。');
 });
+
+function openViewer(i){
+  const c = CHARACTERS[i]; if(!c.image) return;
+  document.getElementById('v-img').src = c.image;
+  document.getElementById('v-title').textContent = `${String(i+1).padStart(2,'0')}. ${c.name}${ext(c).toLowerCase()}`;
+  document.getElementById('viewer').classList.add('open');
+}
+function closeViewer(){ document.getElementById('viewer').classList.remove('open'); }
+document.getElementById('viewer').addEventListener('click', e => { if(e.target.id==='viewer' || e.target.id==='v-img') closeViewer(); });
 
 function goFiles(){ document.getElementById('explorer').scrollIntoView({behavior:'smooth',block:'start'}); }
 function randomPick(){ if(CHARACTERS.length) openModal(Math.floor(Math.random()*CHARACTERS.length)); }
