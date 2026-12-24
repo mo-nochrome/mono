@@ -309,6 +309,20 @@
   .file:focus .ico{outline:1px dotted #1e2233;outline-offset:3px}
   .file:active .ico{transform:translate(2px,2px);box-shadow:1px 1px 0 #1e2233}
   .noimg b{font-size:24px}
+
+  /* ---------- hashtag filters ---------- */
+  .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 8px 2px}
+  .tab{
+    font-family:var(--dot);font-size:13px;color:var(--ink);background:var(--face);border:none;cursor:pointer;
+    padding:5px 16px;border-radius:999px;white-space:nowrap;
+    box-shadow:inset -1px -1px #3b3b3b,inset 1px 1px #fff,inset -2px -2px #9a968e,inset 2px 2px #f7f4ee;
+  }
+  .tab small{font-family:var(--pix);font-size:10px;color:var(--muted);margin-left:5px}
+  .tab:active{box-shadow:var(--sunken)}
+  .tab.on{background:linear-gradient(90deg,var(--navy1),var(--navy2));color:#fff;box-shadow:inset 1px 1px #0d1a5c,inset -1px -1px #7d93db}
+  .tab.on small{color:#cdd8ff}
+  .tabs .cnt{margin-left:auto;font-family:var(--pix);font-size:12px;color:var(--muted)}
+  .tabs .cnt b{font-weight:400;color:var(--hot);font-size:15px}
 </style>
 </head>
 <body>
@@ -322,7 +336,7 @@
      - image  : 사진. 지금 들어 있는 사진은 파일 안에 글자로 바꿔 넣어 둬서(data:image...) 따로 올릴 필요가 없어요.
                 새 캐릭터는 images 폴더에 사진을 올리고 "images/파일이름.webp"처럼 쓰거나, Claude에게 넣어 달라고 하세요.
                 사진이 없으면 "" 로 비워 두세요.
-     - pair   : true 로 두면 목록에 'ペアあり' 표시와, 캐릭터 창에 페어 안내 문구가 나와요.
+     - pair   : true 로 두면 'お相手有' 필터에, 없으면 'オリジン' 필터에 들어가고, 목록에 'お相手有' 표시와, 캐릭터 창에 페어 안내 문구가 나와요.
      - prompts: 프롬프트 칸. 제목(title)과 내용(text)을 여러 개 넣을 수 있어요.
                 (예: 外見 / ペア: ○○ / アセット)
      ====================================================== -->
@@ -553,7 +567,7 @@ const CHARACTERS = [
     "prompts": [
       {
         "title": "外見",
-        "text": "female, adult, medium breasts, 2::pastel mint green hair::, 1.8::loose low long twin braids, soft undone braids::, wispy bangs, flyaway strands, 1.5::white lace ribbons on braids::, 2::pale violet eyes::, 2::ring-shaped pupils, circle pupils::, {droopy eyes, long eyelashes, thick lower eyelashes}, pale skin, 1.2::beauty mark under left eye::, light blush, 1.5::white lolita dress, white lace, frills::, 1.2::white lace choker with small pearl::, white lace gloves, 1.5::gentle faint smile, dreamy gaze::, ethereal, angelic, -1.5::teal hair, aqua eyes, headset, necktie::,"
+        "text": "female, adult, medium breasts, 2::pastel mint green hair::, 1.8::loose low long twin braids, soft undone braids::, wispy bangs, flyaway strands, 1.5::white lace ribbons on braids::, 2::pale violet eyes::, 2::ring-shaped pupils, circle pupils::, {droopy eyes, long eyelashes, thick lower eyelashes}, pale skin, 1.2::beauty mark under left eye::, light blush, 1.5::white lolita dress, white lace, frills::, 1.2::white lace choker with small pearl::, white lace gloves, 1.5::gentle faint smile, dreamy gaze::, ethereal, angelic,"
       }
     ]
   },
@@ -667,6 +681,7 @@ const CHARACTERS = [
         <span>アドレス</span>
         <label class="sunk"><span data-px="folder" data-size="14"></span><input id="q" type="text" placeholder="C:\MONO\CHARACTERS\  （名前やタグで検索）" autocomplete="off"></label>
       </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
       <div class="files sunk" id="files"></div>
       <div class="statusbar"><div id="objcount">0 個のオブジェクト</div><div>MONO OS</div></div>
     </section>
@@ -782,14 +797,30 @@ function thumbHTML(c){
 }
 function ext(c){ if(!c.image) return '.TXT'; const d = c.image.match(/^data:image\/(\w+)/); if(d) return '.'+d[1].toUpperCase(); const m = c.image.match(/\.(\w+)$/); return m ? '.'+m[1].toUpperCase() : '.IMG'; }
 
+let cat = 'all';
+const CATS = [
+  {id:'all',    label:'すべて',   test:c=>true},
+  {id:'origin', label:'オリジン', test:c=>!c.pair},
+  {id:'pair',   label:'お相手有', test:c=>!!c.pair}
+];
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = CATS.map(t=>`<button class="tab${cat===t.id?' on':''}" role="tab" aria-selected="${cat===t.id}" data-cat="${t.id}">${t.label}<small>${CHARACTERS.filter(t.test).length}</small></button>`).join('') + `<span class="cnt" id="cnt"></span>`;
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if(!b || b.dataset.cat===cat) return;
+  cat = b.dataset.cat; sfx('tick'); renderTabs(); render();
+});
 function render(){
   const term = q.value.trim().toLowerCase();
+  const inCat = (CATS.find(t=>t.id===cat)||CATS[0]).test;
   const list = CHARACTERS.map((c,i)=>({c,i})).filter(({c}) => {
+    if(!inCat(c)) return false;
     if(!term) return true;
     return [c.name, c.tag, ...(c.prompts||[]).map(p=>p.title+' '+p.text)].join(' ').toLowerCase().includes(term);
   });
   document.getElementById('count').textContent = CHARACTERS.length;
   document.getElementById('objcount').textContent = `${list.length} 個のオブジェクト`;
+  const cnt = document.getElementById('cnt'); if(cnt) cnt.innerHTML = `<b>${list.length}</b> / ${CHARACTERS.length} 件`;
   if(!list.length){ files.innerHTML = `<div class="empty">ファイルが見つかりません。</div>`; return; }
   files.innerHTML = list.map(({c,i}) => `
     <button class="file${c.pair?' pair':''}" onclick="openModal(${i}, this)">
@@ -797,7 +828,7 @@ function render(){
       <span class="nm">${String(i+1).padStart(2,'0')}. ${esc(c.name)}</span>
       <span class="tg">${esc(c.tag||`プロンプト ${(c.prompts||[]).length}件`)}</span>
       <span class="ex">${ext(c)}</span>
-      ${c.pair?'<span class="pairtag">ペアあり</span>':''}
+      ${c.pair?'<span class="pairtag">お相手有</span>':''}
     </button>`).join('');
 }
 
@@ -965,6 +996,7 @@ function openAbout(){ showToast('マイコンピュータ', `MONO OS ver.1.0<br>
 function openTrash(){ showToast('ごみ箱', 'ごみ箱は空です。'); }
 
 q.addEventListener('input', render);
+renderTabs();
 render();
 
 /* ---------- intro ---------- */
