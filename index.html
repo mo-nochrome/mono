@@ -29,7 +29,7 @@
   html{scroll-behavior:smooth}
   body{
     font-family:var(--round);font-weight:500;color:var(--ink);min-height:100vh;overflow-x:hidden;
-    background:repeating-linear-gradient(90deg,var(--cream) 0 22px,var(--blue) 22px 44px);
+    background:var(--cream);
   }
   button{font-family:inherit;color:inherit;cursor:pointer}
   img{display:block}
@@ -41,8 +41,7 @@
   }
 
   /* ---------- page column ---------- */
-  .page{position:relative;max-width:760px;margin:0 auto;overflow:hidden;box-shadow:0 0 0 2px var(--wine),0 0 0 8px var(--cream),0 0 0 10px var(--wine)}
-  @media (max-width:800px){.page{box-shadow:none}}
+  .page{position:relative;overflow:hidden}
 
   /* ---------- top bar ---------- */
   .bar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 18px 14px;background:var(--rose);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--wine)}
@@ -104,11 +103,11 @@
   .count b{color:var(--wine);font-size:28px}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:30px 18px}
   @media (max-width:440px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
-  .card{position:relative;background:var(--paper);border:1.5px solid var(--wine);border-radius:14px;padding:8px 8px 12px;text-align:left;box-shadow:4px 4px 0 var(--wine);transition:transform .18s,box-shadow .18s}
+  .card{display:flex;flex-direction:column;align-items:flex-start;position:relative;background:var(--paper);border:1.5px solid var(--wine);border-radius:14px;padding:8px 8px 12px;text-align:left;box-shadow:4px 4px 0 var(--wine);transition:transform .18s,box-shadow .18s}
   .card:nth-child(3n+1){transform:rotate(-1.2deg)}
   .card:nth-child(3n+2){transform:rotate(.9deg)}
   .card:hover{transform:translateY(-5px) rotate(0);box-shadow:6px 8px 0 var(--wine)}
-  .card .ph{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;border:1.5px solid var(--wine);background:var(--rose)}
+  .card .ph{width:100%;flex:none;position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;border:1.5px solid var(--wine);background:var(--rose)}
   .card .ph img{width:100%;height:100%;object-fit:cover}
   .card .clip{position:absolute;top:-17px;left:50%;width:30px;margin-left:-15px;z-index:2}
   .card .nm{font-family:var(--round);font-weight:900;font-size:14.5px;margin:10px 4px 2px;color:var(--wine);word-break:keep-all;padding-right:44px}
@@ -213,6 +212,27 @@
   .lucky-in .row{display:flex;justify-content:center;gap:8px;margin-top:14px}
   .lucky-in button{padding:8px 18px;border-radius:999px;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-size:12.5px;font-weight:700}
   .lucky-in button.go{background:var(--wine);color:var(--paper)}
+
+  /* ---------- wide screens: fill the whole window ---------- */
+  @media (min-width:760px){
+    :root{--torn:polygon(0.00% 4.5px,0.77% 5.6px,1.54% 9.2px,2.31% 4.7px,3.08% 5.1px,3.85% 5.9px,4.62% 1.8px,5.38% 5.1px,6.15% 6.3px,6.92% 7.9px,7.69% 0.9px,8.46% 3.0px,9.23% 0.9px,10.00% 8.1px,10.77% 6.9px,11.54% 0.4px,12.31% 9.8px,13.08% 9.6px,13.85% 6.5px,14.62% 6.2px,15.38% 1.6px,16.15% 0.2px,16.92% 5.3px,17.69% 0.6px,18.46% 1.9px,19.23% 2.4px,20.00% 0.3px,20.77% 4.6px,21.54% 4.4px,22.31% 8.4px,23.08% 5.2px,23.85% 6.4px,24.62% 5.0px,25.38% 6.6px,26.15% 4.6px,26.92% 2.8px,27.69% 10.0px,28.46% 10.0px,29.23% 8.4px,30.00% 7.1px,30.77% 3.2px,31.54% 2.3px,32.31% 2.9px,33.08% 0.7px,33.85% 7.7px,34.62% 4.0px,35.38% 8.5px,36.15% 3.9px,36.92% 9.6px,37.69% 8.5px,38.46% 0.0px,39.23% 2.1px,40.00% 9.1px,40.77% 4.7px,41.54% 9.8px,42.31% 4.0px,43.08% 0.7px,43.85% 6.3px,44.62% 7.8px,45.38% 2.7px,46.15% 0.9px,46.92% 3.3px,47.69% 9.6px,48.46% 7.6px,49.23% 1.2px,50.00% 2.5px,50.77% 1.0px,51.54% 0.6px,52.31% 8.0px,53.08% 1.8px,53.85% 5.6px,54.62% 4.5px,55.38% 1.9px,56.15% 7.3px,56.92% 1.3px,57.69% 6.4px,58.46% 1.2px,59.23% 4.2px,60.00% 2.1px,60.77% 2.7px,61.54% 9.7px,62.31% 8.0px,63.08% 3.0px,63.85% 8.8px,64.62% 2.1px,65.38% 3.9px,66.15% 8.5px,66.92% 6.4px,67.69% 1.0px,68.46% 9.9px,69.23% 2.1px,70.00% 2.6px,70.77% 7.7px,71.54% 3.3px,72.31% 3.0px,73.08% 0.7px,73.85% 0.9px,74.62% 5.8px,75.38% 2.4px,76.15% 6.0px,76.92% 3.7px,77.69% 4.5px,78.46% 9.6px,79.23% 4.8px,80.00% 5.7px,80.77% 8.7px,81.54% 1.8px,82.31% 1.5px,83.08% 9.1px,83.85% 8.2px,84.62% 2.5px,85.38% 1.9px,86.15% 7.4px,86.92% 9.4px,87.69% 2.0px,88.46% 9.5px,89.23% 8.8px,90.00% 6.0px,90.77% 4.2px,91.54% 1.0px,92.31% 0.4px,93.08% 9.6px,93.85% 2.4px,94.62% 7.0px,95.38% 2.6px,96.15% 8.2px,96.92% 6.0px,97.69% 2.9px,98.46% 1.8px,99.23% 7.2px,100.00% 0.7px,100% 100%,0 100%)}
+    .bar{padding-left:max(28px,calc(50% - 560px));padding-right:max(28px,calc(50% - 560px))}
+    .hero{padding-top:52px;padding-bottom:84px}
+    .planet-wrap{width:380px;margin-top:44px}
+    .lead{font-size:15px;max-width:520px}
+    .title{font-size:128px}
+    .wine{padding-top:62px;padding-bottom:66px}
+    .chars{padding:60px max(28px,calc(50% - 560px)) 76px}
+    .cards{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:36px 24px}
+    .search{flex:0 1 380px;margin-left:auto}
+    .scene{width:1000px;height:460px;margin-left:50%;transform:translateX(-50%);overflow:visible}
+    .say{bottom:262px;font-size:16px}
+  }
+  @media (min-width:980px){
+    .how-row{display:grid;grid-template-columns:440px 460px;justify-content:center;align-items:center;gap:56px;margin-top:30px}
+    .how-row .mods,.how-row .tk-wrap{width:100%;max-width:none;margin:0}
+  }
+  @media (max-width:979px){.deco.wide{display:none}}
 
   /* ---------- profile ---------- */
   .overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(78,42,48,.5)}
@@ -372,12 +392,22 @@ const GATE_WORD = "MONO"; // 입장할 때 눌러야 하는 글자
     <svg class="deco hide-sm" viewBox="0 0 40 40" style="right:8%;top:12%;width:20px;height:20px;fill:#8e1f37"><use href="#spark"/></svg>
     <svg class="deco" viewBox="0 0 40 40" style="left:12%;top:16%;width:14px;height:14px;fill:#a9bdd8"><use href="#spark"/></svg>
     <svg class="deco" viewBox="0 0 40 40" style="right:12%;bottom:9%;width:26px;height:26px;fill:#e9a5b6"><use href="#spark"/></svg>
+    <svg class="deco wide" viewBox="0 0 60 60" style="left:9%;top:17%;transform:rotate(-10deg);width:104px;height:104px" aria-hidden="true"><use href="#ringed"/></svg>
+    <svg class="deco wide" viewBox="0 0 50 50" style="left:19%;top:55%;transform:rotate(-16deg);width:50px;height:50px" aria-hidden="true"><use href="#heart"/></svg>
+    <svg class="deco wide" viewBox="0 0 50 50" style="left:7%;bottom:16%;transform:rotate(-12deg);width:60px;height:60px" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="deco wide" viewBox="0 0 50 50" style="right:9%;top:30%;transform:rotate(12deg);width:84px;height:84px" aria-hidden="true"><use href="#moonc"/></svg>
+    <svg class="deco wide" viewBox="0 0 50 50" style="right:21%;top:50%;transform:rotate(14deg);width:44px;height:44px" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="deco wide" viewBox="0 0 50 50" style="right:10%;bottom:20%;transform:rotate(10deg);width:58px;height:58px" aria-hidden="true"><use href="#cherry"/></svg>
+    <svg class="deco wide" viewBox="0 0 40 40" style="left:23%;top:24%;width:24px;height:24px;fill:#e9a5b6" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="deco wide" viewBox="0 0 40 40" style="left:15%;bottom:34%;width:18px;height:18px;fill:#8e1f37" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="deco wide" viewBox="0 0 40 40" style="right:18%;bottom:36%;width:22px;height:22px;fill:#a9bdd8" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="deco wide" viewBox="0 0 40 40" style="right:24%;top:20%;width:16px;height:16px;fill:#f6dc8a" aria-hidden="true"><use href="#spark"/></svg>
   </section>
 
   <!-- how to -->
   <section class="wine torn-top" id="how">
     <h2 class="head">How to <small>使いかた</small></h2>
-    <div class="mods">
+    <div class="how-row"><div class="mods">
       <div class="mod"><b>01</b>会いたい住人のカードをタップ</div>
       <div class="mod"><b>02</b>「コピー」でプロンプトをコピー♡</div>
       <div class="mod"><b>03</b>お相手有の子は、ちょっぴり気をつけてね</div>
@@ -402,7 +432,7 @@ const GATE_WORD = "MONO"; // 입장할 때 눌러야 하는 글자
         <b>星の住人<br>20人</b>
         <div class="barcode"></div>
       </div>
-    </div></div>
+    </div></div></div>
   </section>
   <div class="checker"></div>
 
@@ -435,7 +465,7 @@ const GATE_WORD = "MONO"; // 입장할 때 눌러야 하는 글자
     <h2 class="head">see you again ♡</h2>
     <p>またいつでも、この星に遊びにきてね</p>
     <div class="facts"><span>星のあるじ：モノ</span><span>住人：20人</span><span>天気：いつも はれ</span></div>
-    <div class="scene-box"><div class="say" id="say" aria-live="polite"></div><svg class="scene" viewBox="0 0 760 350" preserveAspectRatio="xMidYMax slice">
+    <div class="scene-box"><div class="say" id="say" aria-live="polite"></div><svg class="scene" viewBox="0 0 760 350" preserveAspectRatio="xMidYMax slice"><path class="tw" style="animation-delay:0.3s" transform="translate(-60 60) scale(0.5)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#a9bdd8"/><path class="tw" style="animation-delay:1.4s" transform="translate(-20 250) scale(0.6)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:0.8s" transform="translate(-150 170) scale(0.7)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f6dc8a"/><path class="tw" style="animation-delay:2s" transform="translate(-230 40) scale(0.4)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:1.1s" transform="translate(-290 280) scale(0.5)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#a9bdd8"/><path class="tw" style="animation-delay:0.2s" transform="translate(-370 130) scale(0.6)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:1.7s" transform="translate(-460 230) scale(0.45)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:0.5s" transform="translate(800 250) scale(0.6)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f6dc8a"/><path class="tw" style="animation-delay:1.8s" transform="translate(850 50) scale(0.45)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:1s" transform="translate(930 170) scale(0.7)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:0.1s" transform="translate(1010 290) scale(0.5)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:2.2s" transform="translate(1070 70) scale(0.6)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#a9bdd8"/><path class="tw" style="animation-delay:1.3s" transform="translate(1160 200) scale(0.45)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#f6dc8a"/><path class="tw" style="animation-delay:0.6s" transform="translate(1240 110) scale(0.55)" d="M0 -20 C1.5 -7 7 -1.5 20 0 C7 1.5 1.5 7 0 20 C-1.5 7 -7 1.5 -20 0 C-7 -1.5 -1.5 -7 0 -20Z" fill="#fffaf1"/>
       <path class="tw" style="animation-delay:0s" transform="translate(222 40) scale(0.45)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:1s" transform="translate(352 30) scale(0.3)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:0.6s" transform="translate(545 150) scale(0.5)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#f6dc8a"/><path class="tw" style="animation-delay:1.6s" transform="translate(250 128) scale(0.3)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#a9bdd8"/><path class="tw" style="animation-delay:0.4s" transform="translate(120 90) scale(0.6)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:1.2s" transform="translate(60 190) scale(0.35)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#f2c3cf"/><path class="tw" style="animation-delay:2s" transform="translate(655 70) scale(0.5)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#a9bdd8"/><path class="tw" style="animation-delay:0.9s" transform="translate(705 190) scale(0.4)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#fffaf1"/><path class="tw" style="animation-delay:2.2s" transform="translate(160 210) scale(0.3)" d="M0 -20 C1.500 -7 7 -1.500 20 0 C7 1.500 1.500 7 0 20 C-1.500 7 -7 1.500 -20 0 C-7 -1.500 -1.500 -7 0 -20Z" fill="#f6dc8a"/>
       <path d="M528 -4 C508 20 499 42 496 66" fill="none" stroke="#f2c3cf" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round"/>
       <g class="ship" id="ship" role="button" tabindex="0" aria-label="ロケットで いちばん上へ"><g transform="translate(490 108) rotate(8)">
