@@ -489,8 +489,8 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.rand
 /* ---------- sound (made in the browser, no files) ---------- */
 const Sound = (function(){
   let ctx=null, master, seBus, bgmBus, delay, fb, lp;
-  let seOn = true, bgmOn = false, timer = null, nextT = 0, stepI = 0;
-  try{ seOn = localStorage.getItem('mp-se') !== 'off'; bgmOn = localStorage.getItem('mp-bgm') === 'on'; }catch(e){}
+  let seOn = true, bgmOn = true, timer = null, nextT = 0, stepI = 0;
+  try{ seOn = localStorage.getItem('mp-se') !== 'off'; bgmOn = localStorage.getItem('mp-bgm2') !== 'off'; }catch(e){}
   const N = n => { const m = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}; return 440*Math.pow(2,((+n.slice(-1)+1)*12 + m[n[0]] - 69)/12); };
   function init(){
     if(ctx) { if(ctx.state==='suspended') ctx.resume(); return true; }
@@ -596,13 +596,13 @@ const Sound = (function(){
     b.classList.toggle('off', !bgmOn); b.classList.toggle('on-bgm', bgmOn); b.setAttribute('aria-pressed', bgmOn);
     e.classList.toggle('off', !seOn); e.setAttribute('aria-pressed', seOn);
   }
-  $('bgmBtn').onclick = ()=>{ bgmOn = !bgmOn; try{ localStorage.setItem('mp-bgm', bgmOn?'on':'off'); }catch(e){} bgmOn ? startBgm() : stopBgm(); ui(); };
+  $('bgmBtn').onclick = ()=>{ bgmOn = !bgmOn; try{ localStorage.setItem('mp-bgm2', bgmOn?'on':'off'); }catch(e){} bgmOn ? startBgm() : stopBgm(); ui(); };
   $('seBtn').onclick = ()=>{ seOn = !seOn; try{ localStorage.setItem('mp-se', seOn?'on':'off'); }catch(e){} ui(); if(seOn) play('chip'); };
-  // browsers only allow sound after a tap: resume a saved "BGM on" at the first tap
-  document.addEventListener('pointerdown', function first(){ document.removeEventListener('pointerdown', first, true); if(bgmOn) startBgm(); }, true);
+  // browsers only allow sound after a tap, so the music starts with the last M-O-N-O tap
+  function enter(){ if(bgmOn && init()) setTimeout(()=>{ if(bgmOn) startBgm(); }, 700); }
   document.addEventListener('visibilitychange', ()=>{ if(!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
   ui();
-  return { play };
+  return { play, enter };
 })();
 
 /* ---------- hero planet + cute moons ---------- */
@@ -822,7 +822,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLucky(); });
     if(b.dataset.ch===word[step]){
       Sound.play('letter', step); b.classList.add('sel'); b.innerHTML = `<i>${step+1}</i>${b.dataset.ch}`; step++; slots(); $('capMsg').textContent='';
       if(step===word.length){
-        $('capMsg').textContent='✦ ようこそ、モノの星へ！'; setTimeout(()=>Sound.play('enter'), 120);
+        $('capMsg').textContent='✦ ようこそ、モノの星へ！'; Sound.enter(); setTimeout(()=>Sound.play('enter'), 120);
         setTimeout(()=>{ gate.classList.add('leaving'); setTimeout(()=>{ gate.remove(); document.body.classList.remove('gated'); }, reduce?0:700); }, 550);
       }
     }else{
